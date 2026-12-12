@@ -1,5 +1,5 @@
 /* Design tokens of the DeskSlot site: the ONLY place for colours (SiteTests checks this). The blue is the blue of the
-   app (src/Serviceplein.Web/wwwroot/css/tokens.css). Dark values follow the setting of the visitor's system; the
+   app (src/DeskSlot.Web/wwwroot/css/tokens.css). Dark values follow the setting of the visitor's system; the
    pictures and videos stay light. */
 :root {
   --bg: #f4f7fb; --surface: #ffffff; --fg: #1b2430; --muted: #556070; --line: #cfd9e6;

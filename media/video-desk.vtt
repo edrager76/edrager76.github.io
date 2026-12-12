@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:00.908 --> 00:00:05.859
+00:00:00.843 --> 00:00:05.783
 The day list shows today's appointments, per service.
 
 2
-00:00:05.859 --> 00:00:09.880
+00:00:05.783 --> 00:00:09.793
 Someone arrived: mark them as attended.
 
 3
-00:00:09.880 --> 00:00:13.677
+00:00:09.793 --> 00:00:13.434
 Someone did not come: mark them as not attended.
 
 4
-00:00:13.677 --> 00:00:18.121
+00:00:13.434 --> 00:00:17.804
 The desk can send a fresh invitation to book again.
 
 5
-00:00:18.121 --> 00:00:28.592
+00:00:17.804 --> 00:00:28.052
 An appointment can be cancelled with a reason; the user gets an e-mail.
 
 6
-00:00:28.592 --> 00:00:33.520
+00:00:28.052 --> 00:00:33.000
 Cancelled appointments stay listed below the day, with the reason.
 

@@ -32,6 +32,7 @@
     <li><a href="#videos">Videos</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#admins">For administrators</a></li>
+    <li><a href="#security">Security</a></li>
     <li><a href="#requirements">Requirements</a></li>
     <li><a href="#privacy">Privacy</a></li>
     <li><a href="#download">Download</a></li>
@@ -50,7 +51,7 @@
       <a class="btn primary" href="#download">Get DeskSlot</a>
       <a class="btn ghost" href="#booking">See how it works</a>
     </div>
-    <p class="note">Self-hosted on Windows Server with IIS. Free, and to be released as open source. Not a desk-sharing or room-booking tool: it books time with your IT service desk.</p>
+    <p class="note">Self-hosted on Windows Server with IIS. Free and open source (Apache License 2.0). Not a desk-sharing or room-booking tool: it books time with your IT service desk.</p>
   </div>
 <!-- generated:hero -->
   <figure class="hero-shot"><span class="phone"><img src="media/booking-2-day.png" width="390" height="844" alt="A month calendar for replacing a laptop, with the asset number of the laptop above it: working days with a free slot are green, the other days are grey"></span></figure><!-- /generated:hero -->
@@ -187,7 +188,7 @@
       <div><b>1 process</b><span>ASP.NET Core on IIS with SQLite. No database server to run.</span></div>
       <div><b>SSO</b><span>OpenID Connect, tested with AD FS. Local accounts only for first setup and emergency access.</span></div>
       <div><b>Offline</b><span>No CDN, no web fonts, no telemetry. Everything ships in the package.</span></div>
-      <div><b>2,900+</b><span>Automated tests, including load tests and every endpoint's access rule.</span></div>
+      <div><b>3,200+</b><span>Automated tests, including load tests and every endpoint's access rule.</span></div>
     </div>
     <ul class="stack" aria-label="Built with">
       <li>.NET 10</li><li>IIS</li><li>SQLite</li><li>OpenID Connect</li><li>Exchange Server (EWS)</li><li>TOPdesk API (optional)</li>
@@ -198,8 +199,20 @@
     <div class="row"><h3>Backups and cleanup</h3><p>A daily database backup with an integrity check and automatic pruning, and, once you turn it on, a nightly job that deletes or anonymises data past its retention period.</p></div>
     <div class="row"><h3>Health and logging</h3><p>A health endpoint for monitoring and fixed event numbers in the Windows event log, with no personal data in the messages.</p></div>
     <div class="row"><h3>An audit log you can search</h3><p>Every admin and desk action is logged. Filter by period, kind of action and who did it, search the text, and export to CSV or Excel.</p></div>
-    <div class="row"><h3>Security built in</h3><p>An enforced Content Security Policy without inline scripts or styles, strict security headers, CSRF protection, rate limits per person and an IP restriction for administration. Error messages use fixed texts; raw system errors only go to the server log.</p></div>
   </div>
+</div></section>
+
+<section id="security" aria-labelledby="security-title"><div class="wrap">
+  <p class="label">Security</p>
+  <h2 id="security-title">Built with security in mind, and open about its limits</h2>
+  <div class="rows">
+    <div class="row"><h3>No password for Exchange</h3><p>The app talks to Exchange as the Windows identity of its app pool, a service account or a managed service account. No Exchange password is stored in the app, a file or the database. With "Kerberos only" on, the default, the app checks that it can get a Kerberos ticket before it talks to Exchange, and never falls back to NTLM; allowing NTLM is a deliberate setting.</p></div>
+    <div class="row"><h3>Secrets stay in the admin portal</h3><p>The sign-in client secret and the TOPdesk application password are entered in the admin portal, stored encrypted with ASP.NET Data Protection (on Windows with DPAPI at machine level), never shown again and never written to the log. They are never in a settings file or in Git.</p></div>
+    <div class="row"><h3>Rights come from the app</h3><p>People who sign in with SSO get the role of desk employee or administrator from an administrator in the admin portal. Roles are never taken from the sign-in token or from groups at the identity provider, and they only count from the IP ranges you allow for administration and within the session limits.</p></div>
+    <div class="row"><h3>A small, pinned supply chain</h3><p>Few packages, each at an exact version recorded in lock files, and everything ships in the package: no CDN. A public list names every component with its licence, and the packages are checked for known vulnerabilities before every release.</p></div>
+    <div class="row"><h3>Hardened web app</h3><p>An enforced Content Security Policy without inline scripts or styles, strict security headers, CSRF protection, rate limits per person and an IP restriction for administration. Error messages use fixed texts; raw system errors only go to the server log.</p></div>
+  </div>
+  <p class="note">How it is built, where rights are enforced and where to look first: <a href="https://github.com/DeskSlot/DeskSlot/blob/main/docs/REVIEWGIDS.md">the review guide for DeskSlot (in Dutch)</a>.</p>
 </div></section>
 
 <section id="requirements" aria-labelledby="requirements-title"><div class="wrap">
@@ -225,6 +238,7 @@
         <li>One set of seats for all services; separate groups of seats may come later</li>
         <li>One server; no load-balanced setup</li>
         <li>For devices only TOPdesk is supported; no other asset management system</li>
+        <li>No independent security review or penetration test yet.</li>
       </ul>
     </div>
   </div>
@@ -246,10 +260,10 @@
   <h2 id="download-title">Get DeskSlot</h2>
   <p class="intro">Each release is a zip with a checksum file, published on GitHub. Check the checksum on the server before you install.</p>
   <div class="cta spaced">
-    <a class="btn primary" href="#download" aria-disabled="true">Latest release on GitHub (soon)</a>
-    <a class="btn ghost" href="#download" aria-disabled="true">Documentation (soon)</a>
+    <a class="btn primary" href="https://github.com/DeskSlot/DeskSlot/releases/latest">Latest release on GitHub</a>
+    <a class="btn ghost" href="https://github.com/DeskSlot/DeskSlot#readme">Documentation</a>
   </div>
-  <p class="note">The release links appear when the project is made public. Licence to be announced.</p>
+  <p class="note">The source code is in the same repository: <a href="https://github.com/DeskSlot/DeskSlot">DeskSlot on GitHub</a>. DeskSlot is licensed under the Apache License 2.0.</p>
 </div></section>
 </main>
 
